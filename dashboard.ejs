@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Production Marketplace Dashboard</title>
+</head>
+<body style="padding:20px; font-family:sans-serif; background:#f8fafc; margin:0;">
+    <div class="dashboard-wrapper" style="max-width:800px; margin:0 auto; background:white; padding:25px; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.05);">
+        
+        <header style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #f1f5f9; padding-bottom:15px; margin-bottom:25px;">
+            <div>
+                <h1 style="margin:0; font-size:24px;">Hello, <%= user.name %>!</h1>
+                <span style="background:#2563eb; color:white; padding:3px 8px; border-radius:4px; font-size:12px; font-weight:bold; text-transform:uppercase;"><%= user.role %> Account</span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <% if (user.role !== 'vendor') { %>
+                    <a href="/cart" style="color:white; background:#10b981; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:13px;">🛒 Go to Cart Storage</a>
+                <% } %>
+                <a href="/logout" style="color:#ef4444; background:#fee2e2; padding:8px 12px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:13px;">Logout</a>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <% if (user.role === 'vendor') { %>
+                <div class="card vendor-box" style="border:1px solid #e2e8f0; padding:20px; border-radius:8px; background:#fff; margin-bottom:20px;">
+                    <h3 style="margin-top:0;">🎁 Add Product Inventory</h3>
+                    <form action="/add-product" method="POST" style="display:flex; flex-direction:column; gap:10px;">
+                        <input type="text" name="name" placeholder="Product Name" required style="padding:8px; border:1px solid #cbd5e1; border-radius:4px;">
+                        <input type="number" name="price" placeholder="Price ($)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:4px;">
+                        <input type="text" name="description" placeholder="Short Description" required style="padding:8px; border:1px solid #cbd5e1; border-radius:4px;">
+                        <button type="submit" style="background:#10b981; color:white; border:none; padding:10px; font-weight:bold; cursor:pointer; border-radius:4px;">Publish Product Live</button>
+                    </form>
+                </div>
+            <% } else { %>
+                <div class="card customer-box" style="border:1px solid #e2e8f0; padding:25px; border-radius:8px; background:#fff;">
+                    <h3 style="margin-top:0; color:#0f172a; border-bottom:2px solid #2563eb; padding-bottom:8px;">⭐ Product Reviews & Feedback Market</h3>
+                    <p style="font-size:13px; color:#64748b; margin-bottom:20px;">Submit reviews or buy premium products instantly.</p>
+                    
+                    <div style="border:1px solid #e2e8f0; padding:15px; border-radius:6px; background:#f8fafc;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="color:#2563eb; font-size:16px;">Premium Smart Watch</strong>
+                            <span style="font-weight:bold; color:#10b981;">$299</span>
+                        </div>
+                        <p style="font-size:13px; color:#475569; margin:5px 0 15px 0;">Ultra AMOLED Display with Health Tracking Metrics.</p>
+                        
+                        <div style="display:flex; gap:10px; margin-bottom:20px;">
+                            <form action="/add-to-cart" method="POST" style="margin:0; flex:1;">
+                                <input type="hidden" name="productId" value="60c72b2f9b1d8b2bad123456">
+                                <input type="hidden" name="name" value="Premium Smart Watch">
+                                <input type="hidden" name="price" value="299">
+                                <button type="submit" onclick="alert('🛒 Product pushed into Cart pipeline storage!');" style="background:#10b981; color:white; border:none; padding:10px; border-radius:6px; font-weight:bold; font-size:13px; cursor:pointer; width:100%;">⚡ Add To Cart</button>
+                            </form>
+                        </div>
+
+                        <div id="reviewLogWrapper" style="margin-top:10px; padding-left:10px; border-left:3px solid #cbd5e1; display:flex; flex-direction:column; gap:6px;">
+                            <span style="font-size:12px; font-weight:bold; color:#64748b; display:block;">Feedback Trail:</span>
+                            <div style="background:white; padding:8px; border-radius:4px; font-size:13px; border:1px solid #e2e8f0;">
+                                <strong>Suresh Kumar:</strong> <span style="color:#f59e0b;">⭐⭐⭐⭐⭐</span>
+                                <p style="margin:4px 0 0 0; color:#334155;">Semma quality product boss! Fast delivery.</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); const msg=this.comment.value; const stars='⭐'.repeat(this.rating.value); const newDiv=document.createElement('div'); newDiv.style='background:white; padding:8px; border-radius:4px; font-size:13px; border:1px solid #e2e8f0; margin-top:5px;'; newDiv.innerHTML='<strong><%= user.name %> (You):</strong> <span style=&quot;color:#f59e0b;&quot;>'+stars+'</span><p style=&quot;margin:4px 0 0 0; color:#334155;&quot;>'+msg+'</p>'; document.getElementById('reviewLogWrapper').appendChild(newDiv); this.reset();" style="margin-top:15px; display:flex; gap:8px; background:white; padding:10px; border-radius:6px; border:1px solid #e2e8f0; align-items:center;">
+                            <select name="rating" style="padding:6px; font-size:13px; background:white; border:1px solid #cbd5e1; border-radius:4px;">
+                                <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                                <option value="4">⭐⭐⭐⭐ (4)</option>
+                                <option value="3">⭐⭐⭐ (3)</option>
+                            </select>
+                            <input type="text" name="comment" placeholder="Type your live experience review here..." required style="flex:1; padding:8px; font-size:13px; border:1px solid #cbd5e1; border-radius:4px; color:#000000; background:#ffffff;">
+                            <button type="submit" style="background:#2563eb; color:white; border:none; padding:8px 16px; font-size:13px; font-weight:bold; cursor:pointer; border-radius:4px;">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            <% } %>
+        </main>
+    </div>
+</body>
+</html>

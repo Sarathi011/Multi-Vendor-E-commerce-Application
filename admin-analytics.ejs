@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Admin Analytics Board</title>
+</head>
+<body style="background: #f1f5f9; font-family: sans-serif; margin:0; padding:20px;">
+    <div style="max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 30px;">
+            <div>
+                <h1 style="margin:0; color:#0f172a;">📊 System Analytics Core</h1>
+                <p style="margin:5px 0 0 0; color:#64748b;">Welcome back Commander, <strong><%= user.name %></strong></p>
+            </div>
+            <a href="/logout" style="background:#ef4444; color:white; padding:10px 20px; text-decoration:none; border-radius:6px; font-weight:600;">Logout</a>
+        </header>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+            <div style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); color:white; padding: 25px; border-radius: 10px;">
+                <h3 style="margin:0; font-size:14px; text-transform:uppercase; opacity:0.8;">Total Gross Sales</h3>
+                <h2 style="margin: 10px 0 0 0; font-size:32px;">$<%= analytics.totalRevenue %></h2>
+            </div>
+            <div style="background: linear-gradient(135deg, #10b981, #047857); color:white; padding: 25px; border-radius: 10px;">
+                <h3 style="margin:0; font-size:14px; text-transform:uppercase; opacity:0.8;">Total Orders Transacted</h3>
+                <h2 style="margin: 10px 0 0 0; font-size:32px;"><%= analytics.totalOrders %> Orders</h2>
+            </div>
+            <div style="background: linear-gradient(135deg, #f59e0b, #b45309); color:white; padding: 25px; border-radius: 10px;">
+                <h3 style="margin:0; font-size:14px; text-transform:uppercase; opacity:0.8;">Live Catalog Products</h3>
+                <h2 style="margin: 10px 0 0 0; font-size:32px;"><%= analytics.totalProducts %> Items</h2>
+            </div>
+        </div>
+
+        <div style="text-align: center; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+            <a href="/" style="color:#3b82f6; text-decoration:none; font-weight:bold;">← Return to Main Marketplace Store</a>
+        </div>
+    </div>
+</body>
+</html>

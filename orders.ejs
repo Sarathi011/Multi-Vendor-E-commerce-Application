@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Order Management Tracking</title>
+</head>
+<body>
+    <div class="dashboard-wrapper" style="width: 700px; margin: 30px auto;">
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px;">
+            <h1>📦 Order Status Tracking Panel</h1>
+            <a href="/" class="btn-logout" style="text-decoration: none; padding: 8px 15px; background: #3b82f6; color: white; border-radius: 4px;">Main Store</a>
+        </header>
+
+        <main class="content-body" style="margin-top: 20px;">
+            <% if (orders.length === 0) { %>
+                <p style="text-align: center; padding: 20px; color: #666;">No historical data records live now.</p>
+            <% } else { %>
+                <div class="orders-timeline" style="display: flex; flex-direction: column; gap: 20px;">
+                    <% orders.forEach(order => { %>
+                        <div class="card" style="border: 1px solid #e2e8f0; border-left: 6px solid #2563eb; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); background: white;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <div>
+                                    <strong style="font-size: 16px;">Order Reference ID: #<%= order._id.toString().substr(-6).toUpperCase() %></strong>
+                                    <% if (user.role === 'vendor') { %>
+                                        <br><span style="font-size: 12px; color: #666;">Customer: <strong><%= order.customerId ? order.customerId.name : 'Unknown User' %></strong></span>
+                                    <% } %>
+                                </div>
+                                
+                                <div style="text-align: right;">
+                                    <% if (user.role === 'vendor') { %>
+                                        
+                                        <form action="/update-order-status/<%= order._id %>" method="POST" style="display: flex; gap: 5px; align-items: center;">
+                                            <select name="status" style="padding: 5px; border-radius: 4px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13px;">
+                                                <option value="Pending" <%= order.status === 'Pending' ? 'selected' : '' %>>⌛ Pending</option>
+                                                <option value="Packed" <%= order.status === 'Packed' ? 'selected' : '' %>>📦 Packed</option>
+                                                <option value="Shipped" <%= order.status === 'Shipped' ? 'selected' : '' %>>🚚 Shipped</option>
+                                                <option value="Out for Delivery" <%= order.status === 'Out for Delivery' ? 'selected' : '' %>>🛵 Out for Delivery</option>
+                                                <option value="Delivered" <%= order.status === 'Delivered' ? 'selected' : '' %>>✅ Delivered</option>
+                                            </select>
+                                            <button type="submit" style="padding: 5px 10px; background: #10b981; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Update</button>
+                                        </form>
+
+                                    <% } else { %>
+                                        <span class="badge" style="background:#fef3c7; color:#d97706; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 13px;">
+                                            <%= order.status === 'Pending' ? '⌛ ' : order.status === 'Packed' ? '📦 ' : order.status === 'Shipped' ? '🚚 ' : order.status === 'Out for Delivery' ? '🛵 ' : '✅ ' %><%= order.status %>
+                                        </span>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                            <p style="font-size: 14px; color:#334155; margin: 0 0 12px 0;">
+                                Total Items Amount: <strong style="color: #2563eb; font-size: 16px;">$<%= order.totalAmount %></strong>
+                            </p>
+
+                            <p style="font-size: 12px; color:#64748b; margin: 0 0 12px 0;">
+                                Payment Mode: <span style="background:#f1f5f9; padding:2px 8px; border-radius:4px; font-weight:600;"><%= order.paymentMethod %></span>
+                            </p>
+                            
+                            <div style="background:#f8fafc; padding: 12px; border-radius: 6px; font-size: 13px; border: 1px solid #f1f5f9;">
+                                <strong style="color: #475569; display: block; margin-bottom: 5px;">Ordered Items:</strong>
+                                <% order.products.forEach(p => { %>
+                                    <div style="padding: 3px 0; color: #334155;">• <%= p.productId ? p.productId.name : 'Unknown Product' %> <span style="color:#64748b;">(Qty: <%= p.quantity %>)</span></div>
+                                <% }) %>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </main>
+    </div>
+</body>
+</html>

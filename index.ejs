@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>MultiVendor Store</title>
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">Trend<span>Shop</span></div>
+            <nav>
+                <% if (user) { %>
+                    <a href="/cart" class="nav-link">🛒 Cart</a>
+                    <a href="/dashboard" class="nav-link">Dashboard</a>
+                    <a href="/logout" class="nav-link logout-text">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn-login-nav">Login</a>
+                    <a href="/register" class="btn-register-nav">Register</a>
+                <% } %>
+            </nav>
+        </header>
+
+        <section class="hero-banner">
+            <h2>Curated Premium Brands</h2>
+            <p>Discover dynamic custom lifestyles built by global top vendors.</p>
+        </section>
+
+        <main class="product-catalog">
+            <h3>Popular Products</h3>
+            <div class="product-grid">
+                <% if (typeof products !== 'undefined' && products.length > 0) { %>
+                    <% products.forEach(product => { %>
+                        <div class="product-card">
+                            <img src="<%= product.imageUrl %>" alt="Product">
+                            <div class="card-details">
+                                <h4><%= product.name %></h4>
+                                <p class="vendor-tag">By: <%= product.vendorId ? product.vendorId.name : 'Unknown Vendor' %></p>
+                                <div class="price-row">
+                                   <span class="price">$<%= product.price %></span>
+                                   <form action="/add-to-cart/<%= product._id %>" method="POST" style="margin:0;">
+                                       <button type="submit" class="btn-add-cart">Add to Cart</button>
+                                   </form>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p>No products available right now in the store.</p>
+                <% } %>
+            </div>
+        </main>
+</html>

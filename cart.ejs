@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Your Shopping Cart</title>
+</head>
+<body style="background: #f8fafc; font-family: sans-serif; padding: 20px;">
+    <div style="max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 20px;">
+            <h2>🛒 Your Shopping Cart Storage</h2>
+            <a href="/" style="text-decoration: none; color: #3b82f6; font-weight: bold;">← Back to Store</a>
+        </header>
+
+        <% if (cartItems.length === 0) { %>
+            <div style="text-align: center; padding: 4px 0; color: #64748b;">
+                <p>Your cart is empty boss! Go grab some products.</p>
+            </div>
+        <% } else { %>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <% cartItems.forEach(item => { %>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fafafa;">
+                        <div>
+                            <strong style="font-size: 16px; color: #1e293b;"><%= item.product.name %></strong>
+                            <p style="margin: 5px 0 0 0; color: #64748b; font-size: 13px;">
+                                Price: $<%= item.product.price %> | Qty: <strong><%= item.quantity %></strong>
+                            </p>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <span style="font-weight: bold; color: #0f172a;">$<%= item.subtotal %></span>
+                            
+                            <form action="/remove-from-cart/<%= item.product._id %>" method="POST" style="margin: 0;">
+                                <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;" onclick="return confirm('Are you sure to remove this item?')">
+                                    🗑️ Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+
+            <div class="cart-summary" style="margin-top:30px; border-top:2px solid #f1f5f9; padding-top:20px; text-align:right;">
+                <h3 style="margin-bottom: 15px;">Total Payable: <span style="color:#10b981;">$<%= total %></span></h3>
+                
+                <form action="/checkout" method="POST" style="display: inline-block; width: 100%; max-width: 300px; text-align: left;">
+                    <label style="font-size: 13px; font-weight: bold; color: #475569; display: block; margin-bottom: 5px;">Select Payment Method:</label>
+                    <select name="paymentMethod" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #cbd5e1; margin-bottom: 15px; background: #fff; font-size: 13px;">
+                        <option value="Cash on Delivery">💵 Cash on Delivery (COD)</option>
+                        <option value="Online Payment (Simulated)">💳 Credit / Debit Card / UPI</option>
+                    </select>
+                    
+                    <button type="submit" style="width:100%; background: #10b981; color: white; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Confirm & Place Order</button>
+                </form>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
